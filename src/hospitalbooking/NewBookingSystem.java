@@ -246,50 +246,5 @@ public class NewBookingSystem {
         }
     }
 
-    /**
-     * Main method.
-     *
-     * By default, the system tests 10,000 and 250,000 patients.
-     * You can also provide custom patient numbers as arguments.
-     */
-    public static void main(String[] args) {
 
-        // Use command-line arguments if provided
-        // Otherwise, run the two required test sizes
-        int[] runs;
-
-        if (args.length > 0) {
-
-            runs = Arrays.stream(args)
-                    .mapToInt(Integer::parseInt)
-                    .toArray();
-
-        } else {
-
-            runs = new int[]{10_000, 250_000};
-        }
-
-        // Execute each test separately
-        for (int patients : runs) {
-
-            System.out.println(
-                    "\n########## RUN: " +
-                            patients +
-                            " PATIENTS ##########"
-            );
-
-            // Create a new statistics object for each test
-            BookingStats stats = new BookingStats();
-
-            // Create the booking system
-            NewBookingSystem system =
-                    new NewBookingSystem(stats);
-
-            // Process all patient bookings
-            system.processAllBookings(patients);
-
-            // Display final booking statistics
-            stats.displayResults();
-        }
-    }
 }
